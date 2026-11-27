@@ -4,20 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f8e7e8">
-  <meta name="description" content="Becoming Her — a little digital garden for the girl you're becoming.">
-  <title>Becoming Her ♡</title>
+  <meta name="description" content="Daylune — plan, focus, track and grow in your own time.">
+  <title>Daylune — Plan · Focus · Track · Grow</title>
+  <link rel="icon" type="image/png" href="daylune-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@400;700&family=Nunito:wght@400;500;600;700&family=Poppins:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="petal petal-one">✿</div><div class="petal petal-two">❀</div><div class="petal petal-three">✿</div>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
-      <button class="brand" data-page="home" aria-label="Go home">
-        <span class="brand-bow">୨୧</span><span class="brand-name">Becoming<br><i>Her</i> ♡</span>
-        <small>A little digital garden<br>for the girl you're becoming.</small>
+      <button class="brand" data-page="home" aria-label="Daylune home">
+        <img class="brand-logo" src="daylune-logo.png" alt="Daylune — Plan, Focus, Track, Grow">
       </button>
       <nav class="nav">
         <button class="nav-link active" data-page="home"><span>⌂</span> Home</button>
@@ -40,7 +40,13 @@
       <header class="topbar">
         <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
         <div><div class="eyebrow" id="todayLabel">YOUR LITTLE CORNER OF THE WORLD</div><h1 id="greeting">Good evening, beautiful ♡</h1></div>
-        <div class="date-pill">❀ <span id="dateText"></span></div>
+        <div class="topbar-tools">
+          <label class="theme-control"><span>Theme</span><select id="themeSelect" aria-label="Choose website theme">
+            <option value="roselune">Roselune</option><option value="florielle">Florielle</option><option value="auralune">Auralune</option><option value="everbloom">Everbloom</option><option value="rosemoire">Rosémoire</option>
+          </select></label>
+          <button class="mode-toggle" id="modeToggle" type="button" aria-label="Toggle dark mode">☾ <span>Dark</span></button>
+          <div class="date-pill">❀ <span id="dateText"></span></div>
+        </div>
       </header>
 
       <section class="page active-page" id="page-home">
@@ -126,7 +132,7 @@
         <article class="panel data-panel"><h3>Your data belongs to you ♡</h3><p class="muted">Your entries are saved in this browser. Export a backup or import one on another device.</p><div class="data-actions"><button class="soft-button" id="exportData">Download backup ↓</button><label class="soft-button import-button">Import backup ↑<input type="file" id="importData" accept="application/json" hidden></label><button class="danger-button" id="resetData">Reset all data</button></div></article>
       </section>
 
-      <footer class="footer">Made with petals, patience & a little love <span>♡</span> <small>BEcoming HER · YOUR DIGITAL GARDEN</small></footer>
+      <footer class="footer">Made with petals, patience & a little love <span>♡</span> <small>DAYLUNE · YOUR LITTLE UNIVERSE</small></footer>
     </main>
   </div>
   <div class="toast" id="toast" role="status"></div>

@@ -40,6 +40,13 @@ function renderAll(){
  document.getElementById("careNote").value=data.careNote||"";document.getElementById("projectNotes").value=data.projectNotes||"";
  let j=data.journals[key]||{};document.getElementById("journalTitle").value=j.title||"";document.getElementById("journalBody").value=j.body||"";
 }
+
+const THEME_KEY="daylune_preferences_v1";
+const themeNames={roselune:true,florielle:true,auralune:true,everbloom:true,rosemoire:true};
+function loadThemePreferences(){let p={theme:"roselune",mode:"light"};try{p={...p,...JSON.parse(localStorage.getItem(THEME_KEY)||"{}")}}catch(e){}return p}
+function applyThemePreferences(){const p=loadThemePreferences(),t=themeNames[p.theme]?p.theme:"roselune";document.body.dataset.theme=t;document.body.dataset.mode=p.mode==="dark"?"dark":"light";const s=document.getElementById("themeSelect");if(s)s.value=t;const b=document.getElementById("modeToggle");if(b){b.innerHTML=p.mode==="dark"?'☀ <span>Light</span>':'☾ <span>Dark</span>';b.setAttribute("aria-label",p.mode==="dark"?"Switch to light mode":"Switch to dark mode")}const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=p.mode==="dark"?"#202231":"#f8e7e8"}
+function saveThemePreferences(p){localStorage.setItem(THEME_KEY,JSON.stringify(p));applyThemePreferences()}
+
 function renderHeader(){let d=new Date(),h=d.getHours(),g=h<12?"Good morning":h<18?"Good afternoon":"Good evening";document.getElementById("greeting").textContent=g+", beautiful ♡";document.getElementById("dateText").textContent=d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"});document.getElementById("journalDate").textContent=d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})}
 function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active-page",p.id==="page-"+name));document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.page===name));document.getElementById("sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"})}
 document.addEventListener("click",e=>{
@@ -59,7 +66,9 @@ document.getElementById("saveProjectNotes").onclick=()=>{data.projectNotes=docum
 document.getElementById("addIdea").onclick=()=>{let input=document.getElementById("ideaInput"),v=input.value.trim();if(!v)return;data.ideas.unshift({text:v,type:document.getElementById("ideaType").value,date:new Date().toLocaleDateString()});input.value="";save();toast("Idea planted in your garden 🦋")};
 document.getElementById("saveJournal").onclick=()=>{data.journals[todayKey()]={title:document.getElementById("journalTitle").value.trim(),body:document.getElementById("journalBody").value.trim()};save();document.getElementById("journalStatus").textContent="Page saved ♡";toast("Your diary page is safe here")};
 document.getElementById("menuBtn").onclick=()=>document.getElementById("sidebar").classList.toggle("open");
-document.getElementById("exportData").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="becoming-her-backup.json";a.click();URL.revokeObjectURL(a.href);toast("Backup downloaded ♡")};
+document.getElementById("exportData").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="daylune-backup.json";a.click();URL.revokeObjectURL(a.href);toast("Backup downloaded ♡")};
 document.getElementById("importData").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let imported=JSON.parse(await f.text());data={...defaultData,...imported};save();toast("Your garden has been restored ♡")}catch(err){toast("That backup file could not be read")}};
-document.getElementById("resetData").onclick=()=>{if(confirm("This will erase your saved Becoming Her data in this browser. Download a backup first if you want to keep it. Continue?")){data=structuredClone(defaultData);localStorage.removeItem(KEY);save();toast("A fresh little beginning ♡")}};
-renderHeader();renderAll();
+document.getElementById("resetData").onclick=()=>{if(confirm("This will erase your saved Daylune data in this browser. Download a backup first if you want to keep it. Continue?")){data=structuredClone(defaultData);localStorage.removeItem(KEY);save();toast("A fresh little beginning ♡")}};
+document.getElementById("themeSelect").addEventListener("change",e=>{const p=loadThemePreferences();p.theme=e.target.value;saveThemePreferences(p)});
+document.getElementById("modeToggle").addEventListener("click",()=>{const p=loadThemePreferences();p.mode=p.mode==="dark"?"light":"dark";saveThemePreferences(p)});
+applyThemePreferences();renderHeader();renderAll();

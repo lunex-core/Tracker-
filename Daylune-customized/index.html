@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8e7e8">
+  <meta name="description" content="Daylune — plan, focus, track and grow in your own time.">
+  <title>Daylune — Plan · Focus · Track · Grow</title>
+  <link rel="icon" type="image/png" href="daylune-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@400;700&family=Nunito:wght@400;500;600;700&family=Poppins:wght@400;500;600&family=Inter:wght@400;500;600&family=Quicksand:wght@400;500;600;700&family=Comfortaa:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@400;500;600;700&family=Patrick+Hand&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="petal petal-one">✿</div><div class="petal petal-two">❀</div><div class="petal petal-three">✿</div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <button class="brand" data-page="home" aria-label="Daylune home">
+        <img class="brand-logo" src="daylune-logo.png" alt="Daylune — Plan, Focus, Track, Grow">
+      </button>
+      <nav class="nav">
+        <button class="nav-link active" data-page="home"><span>⌂</span> Home</button>
+        <button class="nav-link" data-page="study"><span>✎</span> Study Room</button>
+        <button class="nav-link" data-page="selfcare"><span>♡</span> Self-Care</button>
+        <button class="nav-link" data-page="projects"><span>⌘</span> Projects</button>
+        <button class="nav-link" data-page="creative"><span>🦋</span> Creative Diary</button>
+        <button class="nav-link" data-page="journal"><span>▤</span> Journal</button>
+        <button class="nav-link" data-page="progress"><span>◷</span> Progress</button>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Customize</button>
+      </nav>
+      <div class="sidebar-note">
+        <div class="tiny-bow">୨୧</div>
+        <p>“Little by little,<br>she becomes.”</p>
+        <span>✧ keep blooming ✧</span>
+      </div>
+      <div class="sidebar-footer">made with a little love <span>♡</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div><div class="eyebrow" id="todayLabel">YOUR LITTLE CORNER OF THE WORLD</div><h1 id="greeting">Good evening, beautiful ♡</h1></div>
+        <div class="topbar-tools">
+          <label class="theme-control"><span>Theme</span><select id="themeSelect" aria-label="Choose website theme">
+            <option value="roselune">Roselune</option><option value="florielle">Florielle</option><option value="auralune">Auralune</option><option value="everbloom">Everbloom</option><option value="rosemoire">Rosémoire</option>
+          </select></label>
+          <button class="mode-toggle" id="modeToggle" type="button" aria-label="Toggle dark mode">☾ <span>Dark</span></button>
+          <div class="date-pill">❀ <span id="dateText"></span></div>
+        </div>
+      </header>
+
+      <section class="page active-page" id="page-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">A NOTE TO MY FUTURE SELF</span>
+            <h2>Little by little,<br><i>she becomes.</i></h2>
+            <p>You don't need to have it all figured out.<br>Just keep growing in your own time.</p>
+            <button class="soft-button" data-page="journal">Write today's thoughts <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="arch"><span>♡</span></div><div class="rose rose-a">✿</div><div class="rose rose-b">❀</div><div class="rose rose-c">✿</div><div class="butterfly">🦋</div></div>
+        </div>
+
+        <div class="stats-grid" data-widget="stats">
+          <article class="stat-card"><span class="card-kicker">TODAY'S PROGRESS</span><div class="stat-line"><strong id="todayPercent">0%</strong><span class="mini-flower">✿</span></div><div class="progress-track"><span id="todayBar"></span></div><small id="todayCount">0 tasks completed</small></article>
+          <article class="stat-card"><span class="card-kicker">STUDY MOMENTUM</span><div class="stat-line"><strong id="studyPercent">0%</strong><span class="mini-flower">✎</span></div><div class="progress-track"><span id="studyBar"></span></div><small>Subject coverage</small></article>
+          <article class="stat-card"><span class="card-kicker">SELF-CARE CHECK-IN</span><div class="stat-line"><strong id="careCount">0/5</strong><span class="mini-flower">♡</span></div><div class="progress-track"><span id="careBar"></span></div><small>Small things count, too</small></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel today-panel" data-widget="today">
+            <div class="panel-heading"><div><span class="section-flower">୨୧</span><h3>Today's little plan</h3></div><button class="text-button" data-page="study">Study room →</button></div>
+            <p class="muted small">A gentle list, not a measure of your worth.</p>
+            <div id="todayTasks" class="task-list"></div>
+            <div class="add-row"><input id="newTask" type="text" placeholder="Add a little task..."><button id="addTask" class="round-add" aria-label="Add task">+</button></div>
+          </article>
+          <article class="panel exam-panel" data-widget="reminder">
+            <span class="card-kicker">A LITTLE REMINDER</span><div class="exam-flower">✿</div><h3>One page at a time.</h3><p>Exams feel big, but every small revision is a step forward.</p><button class="soft-button" data-page="study">Continue studying →</button>
+          </article>
+          <article class="panel mood-panel" data-widget="mood">
+            <div class="panel-heading"><div><span class="section-flower">🦋</span><h3>How are you feeling?</h3></div></div>
+            <div class="mood-options" id="moodOptions">
+              <button data-mood="Happy"><b>☀</b><span>Happy</span></button><button data-mood="Okay"><b>☁</b><span>Okay</span></button><button data-mood="Tired"><b>☾</b><span>Tired</span></button><button data-mood="Overwhelmed"><b>♡</b><span>Heavy</span></button>
+            </div><p class="mood-message" id="moodMessage">Your feelings are welcome here. ♡</p>
+          </article>
+          <article class="panel quote-panel" data-widget="quote"><span>“</span><p>Bloom at your own pace.<br>Even the garden takes its time.</p><small>A NOTE FROM YOU TO YOU</small></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-study">
+        <div class="page-intro"><span class="eyebrow">YOUR ACADEMIC GARDEN</span><h2>The Study Room <i>✎</i></h2><p>Small, focused sessions. One concept at a time.</p></div>
+        <div class="study-summary panel"><div><span class="card-kicker">SEMESTER</span><h3>BCA · 4th Semester</h3><p class="muted">TU • Your revision progress</p></div><div class="big-progress"><strong id="studyOverall">0%</strong><div class="progress-track"><span id="studyOverallBar"></span></div></div></div>
+        <div class="subject-grid" id="subjectGrid"></div>
+        <article class="panel"><div class="panel-heading"><div><span class="section-flower">୨୧</span><h3>Study session checklist</h3></div></div><div id="studyTasks" class="task-list"></div><div class="add-row"><input id="studyTaskInput" placeholder="Add a revision task..."><button class="round-add" id="addStudyTask">+</button></div></article>
+        <p class="hint">Tip: update each subject's percentage after a revision session. Your progress is saved on this device.</p>
+      </section>
+
+      <section class="page" id="page-selfcare">
+        <div class="page-intro"><span class="eyebrow">TEND TO YOURSELF</span><h2>Self-Care <i>♡</i></h2><p>You deserve the same kindness you give everyone else.</p></div>
+        <div class="care-layout">
+          <article class="panel"><div class="panel-heading"><div><span class="section-flower">✿</span><h3>Daily care ritual</h3></div><span class="soft-tag" id="careProgressTag">0 of 5</span></div><p class="muted small">Check in with the basics, without pressure.</p><div id="careTasks" class="task-list"></div></article>
+          <article class="panel care-note"><div class="big-heart">♡</div><h3>Rest is productive, too.</h3><p>Drink water, eat proper meals, take breaks, and let yourself recover. You are not behind for being human.</p><span>✧ softly does it ✧</span></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><span class="section-flower">☼</span><h3>My gentle check-in</h3></div></div><label class="field-label" for="careNote">What would make today feel kinder?</label><textarea id="careNote" rows="3" placeholder="A little walk, an early night, a proper lunch..."></textarea><button class="primary-button" id="saveCareNote">Save my note ♡</button><span class="save-status" id="careSaveStatus"></span></article>
+      </section>
+
+      <section class="page" id="page-projects">
+        <div class="page-intro"><span class="eyebrow">MADE WITH CURIOSITY</span><h2>Project Garden <i>⌘</i></h2><p>Every finished little feature is progress.</p></div>
+        <article class="project-banner"><div><span class="eyebrow">CURRENT BCA PROJECT</span><h3>GoalZone Futsal</h3><p>Futsal Booking System · PHP · MySQL</p><span class="project-status">IN PROGRESS · BEGINNER BUILD</span></div><div class="project-ball">⚽</div></article>
+        <div class="project-layout"><article class="panel"><div class="panel-heading"><div><span class="section-flower">୨୧</span><h3>Project milestones</h3></div></div><div id="projectTasks" class="task-list"></div></article><article class="panel"><div class="panel-heading"><div><span class="section-flower">✎</span><h3>Developer notes</h3></div></div><textarea id="projectNotes" rows="9" placeholder="Ideas, bugs, next steps, things to ask Kiki..."></textarea><button class="primary-button" id="saveProjectNotes">Save project notes ♡</button><span class="save-status" id="projectSaveStatus"></span></article></div>
+      </section>
+
+      <section class="page" id="page-creative">
+        <div class="page-intro"><span class="eyebrow">A LITTLE SPACE FOR IMAGINATION</span><h2>Creative Diary <i>🦋</i></h2><p>Collect the ideas that make your heart pause.</p></div>
+        <article class="panel"><div class="panel-heading"><div><span class="section-flower">✿</span><h3>Aveline · idea garden</h3></div><span class="soft-tag">your creative corner</span></div><div class="idea-form"><input id="ideaInput" placeholder="A reel idea, a line, a tiny story..."><select id="ideaType"><option>Reel idea</option><option>Caption</option><option>Story</option><option>Visual inspiration</option><option>Other</option></select><button class="primary-button" id="addIdea">Plant idea +</button></div><div id="ideaList" class="idea-list"></div></article>
+        <article class="panel inspiration"><span class="big-heart">🦋</span><h3>Keep a little wonder.</h3><p>Not every idea needs to become a post. Some can simply belong to you.</p></article>
+      </section>
+
+      <section class="page" id="page-journal">
+        <div class="page-intro"><span class="eyebrow">LET IT OUT, LET IT REST</span><h2>Dear Diary <i>♡</i></h2><p>A soft place for honest thoughts. No perfect sentences needed.</p></div>
+        <article class="panel journal-editor"><div class="journal-date" id="journalDate"></div><label class="field-label" for="journalTitle">Today's page title</label><input id="journalTitle" placeholder="A day of little things..."><label class="field-label" for="journalBody">What is on your mind?</label><textarea id="journalBody" rows="8" placeholder="Dear me, today..."></textarea><div class="journal-actions"><button class="primary-button" id="saveJournal">Save today's page ♡</button><span class="save-status" id="journalStatus"></span></div></article>
+        <article class="panel"><div class="panel-heading"><div><span class="section-flower">▤</span><h3>Past pages</h3></div></div><div id="journalEntries" class="journal-entries"><p class="muted">Your saved pages will bloom here.</p></div></article>
+      </section>
+
+      <section class="page" id="page-progress">
+        <div class="page-intro"><span class="eyebrow">LOOK HOW FAR YOU'VE COME</span><h2>Your Progress <i>✧</i></h2><p>Progress isn't always loud. Sometimes it's simply showing up.</p></div>
+        <div class="progress-cards">
+          <article class="panel"><span class="card-kicker">TODAY'S TASKS</span><strong id="progressToday">0%</strong><div class="progress-track"><span id="progressTodayBar"></span></div></article>
+          <article class="panel"><span class="card-kicker">SUBJECT COVERAGE</span><strong id="progressStudy">0%</strong><div class="progress-track"><span id="progressStudyBar"></span></div></article>
+          <article class="panel"><span class="card-kicker">CARE CHECK-IN</span><strong id="progressCare">0%</strong><div class="progress-track"><span id="progressCareBar"></span></div></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><span class="section-flower">✿</span><h3>Your little wins</h3></div></div><p id="winsText" class="muted">Start with one small task. Your story is still unfolding.</p><div class="garden-path"><span>🌱</span><div class="path-line"></div><span>🌷</span><div class="path-line"></div><span>🦋</span><div class="path-line"></div><span>🌸</span></div></article>
+        <article class="panel data-panel"><h3>Your data belongs to you ♡</h3><p class="muted">Your entries are saved in this browser. Export a backup or import one on another device.</p><div class="data-actions"><button class="soft-button" id="exportData">Download backup ↓</button><label class="soft-button import-button">Import backup ↑<input type="file" id="importData" accept="application/json" hidden></label><button class="danger-button" id="resetData">Reset all data</button></div></article>
+      </section>
+
+
+      <section class="page" id="page-settings">
+        <div class="page-intro"><span class="eyebrow">MAKE THIS LITTLE WORLD YOURS</span><h2>Customize Daylune <i>✧</i></h2><p>Mix your favorite colors, fonts, icons and little details. Your choices are saved on this device.</p></div>
+        <article class="panel settings-section"><div class="panel-heading"><div><span class="section-flower">✿</span><h3>Choose a theme</h3></div><span class="soft-tag">5 complete palettes</span></div><div class="setting-grid">
+          <label class="setting-field"><span>Website theme</span><select id="settingsTheme"><option value="roselune">Roselune · blush rose</option><option value="florielle">Florielle · lavender floral</option><option value="auralune">Auralune · cloud blue</option><option value="everbloom">Everbloom · sage garden</option><option value="rosemoire">Rosémoire · mauve memory</option></select></label>
+          <label class="setting-field"><span>Display mode</span><select id="settingsMode"><option value="light">Soft light</option><option value="dark">Midnight dark</option></select></label></div></article>
+        <article class="panel settings-section"><div class="panel-heading"><div><span class="section-flower">Aa</span><h3>Typography studio</h3></div><span class="soft-tag">Changes the whole website</span></div><div class="setting-grid">
+          <label class="setting-field"><span>Heading font</span><select id="headingFont"><option value="Cormorant Garamond">Cormorant Garamond · elegant</option><option value="Playfair Display">Playfair Display · editorial</option><option value="Lora">Lora · literary</option><option value="DM Sans">DM Sans · modern</option><option value="Quicksand">Quicksand · rounded</option><option value="Comfortaa">Comfortaa · playful</option><option value="Caveat">Caveat · handwritten</option><option value="Patrick Hand">Patrick Hand · journal</option><option value="Kalam">Kalam · soft handwritten</option></select></label>
+          <label class="setting-field"><span>Body font</span><select id="bodyFont"><option value="DM Sans">DM Sans · clean</option><option value="Lato">Lato · friendly</option><option value="Nunito">Nunito · soft</option><option value="Poppins">Poppins · geometric</option><option value="Inter">Inter · minimal</option><option value="Quicksand">Quicksand · rounded</option><option value="Comfortaa">Comfortaa · playful</option><option value="Lora">Lora · literary</option><option value="Caveat">Caveat · handwritten</option><option value="Patrick Hand">Patrick Hand · journal</option><option value="Kalam">Kalam · handwritten</option></select></label></div><div class="font-preview" id="fontPreview"><strong>Little by little, your days bloom.</strong><span>Your plans, notes and ideas will use the selected typefaces.</span></div></article>
+        <article class="panel settings-section"><div class="panel-heading"><div><span class="section-flower">✧</span><h3>Icon collection</h3></div></div><label class="setting-field"><span>Icon style</span><select id="iconStyle"><option value="botanical">Botanical · flowers and leaves</option><option value="celestial">Celestial · moons and stars</option><option value="coquette">Coquette · bows and hearts</option><option value="minimal">Minimal · simple symbols</option><option value="pixel">Pixel · playful game style</option></select></label><div class="icon-preview" id="iconPreview"><span>✿</span><span>☾</span><span>♡</span><span>✧</span><span>▣</span></div></article>
+        <article class="panel settings-section"><div class="panel-heading"><div><span class="section-flower">☁</span><h3>Background & atmosphere</h3></div></div><div class="setting-grid">
+          <label class="setting-field"><span>Background scene</span><select id="backgroundStyle"><option value="default">Theme gradient</option><option value="watercolor">Watercolor wash</option><option value="garden">Secret garden</option><option value="clouds">Dreamy clouds</option><option value="starfield">Celestial night</option><option value="parchment">Vintage parchment</option></select></label>
+          <label class="setting-field"><span>Decorations</span><select id="decorationStyle"><option value="petals">Soft petals</option><option value="butterflies">Butterflies</option><option value="celestial">Moon & stars</option><option value="mixed">A little of everything</option><option value="none">No decorations</option></select></label></div><p class="hint">Decorations are subtle and stay behind your content.</p></article>
+        <article class="panel settings-section"><div class="panel-heading"><div><span class="section-flower">▤</span><h3>Dashboard widgets</h3></div><span class="soft-tag">Show or hide</span></div><div class="widget-options">
+          <label><input type="checkbox" data-widget-toggle="stats" checked> Progress overview cards</label><label><input type="checkbox" data-widget-toggle="today" checked> Today's task planner</label><label><input type="checkbox" data-widget-toggle="reminder" checked> Study reminder card</label><label><input type="checkbox" data-widget-toggle="mood" checked> Mood check-in</label><label><input type="checkbox" data-widget-toggle="quote" checked> Daily quote card</label></div>
+          <label class="setting-field layout-field"><span>Dashboard layout</span><select id="dashboardLayout"><option value="cozy">Cozy · balanced cards</option><option value="compact">Compact · tighter spacing</option><option value="airy">Airy · spacious cards</option></select></label></article>
+        <div class="settings-actions"><button class="soft-button" id="resetAppearance">Reset appearance</button><span class="save-status" id="appearanceStatus">Your appearance is saved automatically ♡</span></div>
+      </section>
+
+      <footer class="footer">Made with petals, patience & a little love <span>♡</span> <small>DAYLUNE · YOUR LITTLE UNIVERSE</small></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

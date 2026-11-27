@@ -1,0 +1,65 @@
+const KEY="becomingHer_v1";
+const defaultData={
+ tasks:["Revise one BCA topic","Review class notes","Drink enough water","Take a proper meal break","Night revision"],
+ studyTasks:["Choose today's study topic","Revise using active recall","Solve one past question"],
+ careTasks:["Drink enough water","Eat proper meals","Morning / night skincare","Gentle movement or stretching","Get enough rest"],
+ subjects:[{name:"DBMS",value:0},{name:"Software Engineering",value:0},{name:"Scripting Language",value:0},{name:"CACS155 · Microprocessor",value:0}],
+ projectTasks:["Install and run XAMPP","Create project database in phpMyAdmin","Plan homepage layout","Build PHP connection file","Create futsal booking pages","Test booking workflow","Prepare project report and journal"],
+ mood:"",careNote:"",projectNotes:"",ideas:[],journals:{},checks:{},studyChecks:{},careChecks:{},projectChecks:{}
+};
+let data=loadData();
+function loadData(){try{return {...defaultData,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){return structuredClone(defaultData)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function todayKey(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function dailyBucket(key){if(!data.checks[key])data.checks[key]={};return data.checks[key]}
+function studyBucket(key){if(!data.studyChecks[key])data.studyChecks[key]={};return data.studyChecks[key]}
+function careBucket(key){if(!data.careChecks[key])data.careChecks[key]={};return data.careChecks[key]}
+function projectBucket(){if(!data.projectChecks) data.projectChecks={};return data.projectChecks}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2100)}
+function setBar(id,p){let el=document.getElementById(id);if(el)el.style.width=Math.max(0,Math.min(100,p))+"%"}
+function addTaskTo(listId,inputId,bucketName){let input=document.getElementById(inputId),v=input.value.trim();if(!v)return;data[bucketName].push(v);input.value="";save();toast("A little task has been planted ♡")}
+function renderTasks(containerId,items,bucket,kind,allowDelete=false){
+ const root=document.getElementById(containerId);if(!root)return;let checks=bucket();
+ root.innerHTML=items.map((item,i)=>`<label class="task-row ${checks[i]?"done":""}"><input type="checkbox" data-kind="${kind}" data-index="${i}" ${checks[i]?"checked":""}><span class="task-text">${esc(item)}</span>${allowDelete?`<button class="task-delete" data-delete="${kind}" data-index="${i}" aria-label="Delete task">×</button>`:""}</label>`).join("")||'<p class="muted small">Nothing here yet. Add a little task above. ♡</p>';
+}
+function renderSubjects(){let root=document.getElementById("subjectGrid");root.innerHTML=data.subjects.map((s,i)=>`<div class="subject-card"><h3>${esc(s.name)}</h3><div class="subject-meta"><span>Revision coverage</span><strong>${s.value}%</strong></div><input type="range" min="0" max="100" step="5" value="${s.value}" data-subject="${i}" aria-label="${esc(s.name)} progress"></div>`).join("");let avg=Math.round(data.subjects.reduce((a,s)=>a+s.value,0)/Math.max(1,data.subjects.length));document.getElementById("studyPercent").textContent=avg+"%";document.getElementById("studyOverall").textContent=avg+"%";setBar("studyBar",avg);setBar("studyOverallBar",avg);setBar("progressStudyBar",avg);document.getElementById("progressStudy").textContent=avg+"%"}
+function renderMood(){document.querySelectorAll("[data-mood]").forEach(b=>b.classList.toggle("selected",b.dataset.mood===data.mood));let messages={Happy:"Keep a little sunshine for yourself. ☀",Okay:"An ordinary day is still a day worth living. ♡",Tired:"Rest is allowed. You don't have to earn it. ☾",Overwhelmed:"One breath, one thing, one moment at a time. ♡"};document.getElementById("moodMessage").textContent=messages[data.mood]||"Your feelings are welcome here. ♡"}
+function renderIdeas(){let root=document.getElementById("ideaList");root.innerHTML=data.ideas.map((x,i)=>`<div class="idea-item"><span>🦋</span><p><small>${esc(x.type)} · ${esc(x.date)}</small>${esc(x.text)}</p><button data-idea-delete="${i}" aria-label="Delete idea">×</button></div>`).join("")||'<p class="muted small">Your little ideas will appear here. Plant the first one. 🌷</p>'}
+function renderJournals(){let root=document.getElementById("journalEntries"),entries=Object.entries(data.journals).sort((a,b)=>b[0].localeCompare(a[0]));root.innerHTML=entries.map(([date,x])=>`<div class="journal-entry"><small class="muted">${date}</small><br><strong>${esc(x.title||"A little page")}</strong><p>${esc(x.body)}</p></div>`).join("")||'<p class="muted">Your saved pages will bloom here.</p>'}
+function renderAll(){
+ const key=todayKey();renderTasks("todayTasks",data.tasks,()=>dailyBucket(key),"daily",true);renderTasks("studyTasks",data.studyTasks,()=>studyBucket(key),"study",true);renderTasks("careTasks",data.careTasks,()=>careBucket(key),"care");
+ renderTasks("projectTasks",data.projectTasks,()=>projectBucket(),"project");
+ renderSubjects();renderMood();renderIdeas();renderJournals();
+ let td=dailyBucket(key),sd=studyBucket(key),cd=careBucket(key);
+ let dailyPct=Math.round(data.tasks.filter((_,i)=>td[i]).length/Math.max(1,data.tasks.length)*100),careN=data.careTasks.filter((_,i)=>cd[i]).length,carePct=Math.round(careN/Math.max(1,data.careTasks.length)*100);
+ document.getElementById("todayPercent").textContent=dailyPct+"%";setBar("todayBar",dailyPct);document.getElementById("todayCount").textContent=`${data.tasks.filter((_,i)=>td[i]).length} of ${data.tasks.length} tasks completed`;
+ document.getElementById("careCount").textContent=`${careN}/${data.careTasks.length}`;setBar("careBar",carePct);document.getElementById("careProgressTag").textContent=`${careN} of ${data.careTasks.length}`;document.getElementById("progressCare").textContent=carePct+"%";setBar("progressCareBar",carePct);
+ document.getElementById("progressToday").textContent=dailyPct+"%";setBar("progressTodayBar",dailyPct);
+ document.getElementById("winsText").textContent=dailyPct===100?"You completed today's list. Let yourself feel proud. ♡":`${data.tasks.filter((_,i)=>td[i]).length} little task(s) completed today. Every check is a small win.`;
+ document.getElementById("careNote").value=data.careNote||"";document.getElementById("projectNotes").value=data.projectNotes||"";
+ let j=data.journals[key]||{};document.getElementById("journalTitle").value=j.title||"";document.getElementById("journalBody").value=j.body||"";
+}
+function renderHeader(){let d=new Date(),h=d.getHours(),g=h<12?"Good morning":h<18?"Good afternoon":"Good evening";document.getElementById("greeting").textContent=g+", beautiful ♡";document.getElementById("dateText").textContent=d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"});document.getElementById("journalDate").textContent=d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})}
+function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active-page",p.id==="page-"+name));document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.page===name));document.getElementById("sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"})}
+document.addEventListener("click",e=>{
+ let nav=e.target.closest("[data-page]");if(nav){showPage(nav.dataset.page);return}
+ let check=e.target.closest('input[type="checkbox"][data-kind]');if(check){let kind=check.dataset.kind,i=+check.dataset.index,key=todayKey();let b=kind==="daily"?dailyBucket(key):kind==="study"?studyBucket(key):kind==="care"?careBucket(key):kind==="project"?projectBucket():null;if(b){b[i]=check.checked;save()}return}
+ let del=e.target.closest("[data-delete]");if(del){let kind=del.dataset.delete,i=+del.dataset.index,arr=kind==="daily"?"tasks":"studyTasks";data[arr].splice(i,1);let bucket=kind==="daily"?dailyBucket(todayKey()):studyBucket(todayKey());delete bucket[i];save();return}
+ let mood=e.target.closest("[data-mood]");if(mood){data.mood=mood.dataset.mood;save();return}
+ let ideaDel=e.target.closest("[data-idea-delete]");if(ideaDel){data.ideas.splice(+ideaDel.dataset.ideaDelete,1);save()}
+});
+document.getElementById("addTask").onclick=()=>addTaskTo("todayTasks","newTask","tasks");
+document.getElementById("newTask").addEventListener("keydown",e=>{if(e.key==="Enter")addTaskTo("todayTasks","newTask","tasks")});
+document.getElementById("addStudyTask").onclick=()=>addTaskTo("studyTasks","studyTaskInput","studyTasks");
+document.getElementById("studyTaskInput").addEventListener("keydown",e=>{if(e.key==="Enter")addTaskTo("studyTasks","studyTaskInput","studyTasks")});
+document.addEventListener("input",e=>{if(e.target.matches("[data-subject]")){data.subjects[+e.target.dataset.subject].value=+e.target.value;localStorage.setItem(KEY,JSON.stringify(data));renderSubjects()}});
+document.getElementById("saveCareNote").onclick=()=>{data.careNote=document.getElementById("careNote").value;save();document.getElementById("careSaveStatus").textContent="Saved ♡";toast("Your note is saved")};
+document.getElementById("saveProjectNotes").onclick=()=>{data.projectNotes=document.getElementById("projectNotes").value;save();document.getElementById("projectSaveStatus").textContent="Saved ♡";toast("Project notes saved")};
+document.getElementById("addIdea").onclick=()=>{let input=document.getElementById("ideaInput"),v=input.value.trim();if(!v)return;data.ideas.unshift({text:v,type:document.getElementById("ideaType").value,date:new Date().toLocaleDateString()});input.value="";save();toast("Idea planted in your garden 🦋")};
+document.getElementById("saveJournal").onclick=()=>{data.journals[todayKey()]={title:document.getElementById("journalTitle").value.trim(),body:document.getElementById("journalBody").value.trim()};save();document.getElementById("journalStatus").textContent="Page saved ♡";toast("Your diary page is safe here")};
+document.getElementById("menuBtn").onclick=()=>document.getElementById("sidebar").classList.toggle("open");
+document.getElementById("exportData").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="becoming-her-backup.json";a.click();URL.revokeObjectURL(a.href);toast("Backup downloaded ♡")};
+document.getElementById("importData").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let imported=JSON.parse(await f.text());data={...defaultData,...imported};save();toast("Your garden has been restored ♡")}catch(err){toast("That backup file could not be read")}};
+document.getElementById("resetData").onclick=()=>{if(confirm("This will erase your saved Becoming Her data in this browser. Download a backup first if you want to keep it. Continue?")){data=structuredClone(defaultData);localStorage.removeItem(KEY);save();toast("A fresh little beginning ♡")}};
+renderHeader();renderAll();
